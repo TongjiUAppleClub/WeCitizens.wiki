@@ -15,17 +15,18 @@
 ###Interface
 ####1.注册
 ```swift
-register(userName: String, password: String, withCallbackFun callback: (Bool, NSError?) -> Void)
+register(userName: String, userEmail: String, password: String, withCallbackFun callback: (Bool, NSError?) -> Void)
 ```
 
 #####参数说明
-* userName: 用户名，即用户邮箱，注册成功后Parse会给用户邮箱发送验证邮件
+* userName: 用户名
+* userEmail: 用户邮箱，注册成功后Parse会给用户邮箱发送验证邮件
 * password: 明文密码，Parse会在后台加密储存
 * withCallbackFun: 注册后Parse有返回时的回调函数
 
-####2.首次登录
+####2.登录
 ```swift
-firstLogin(userName: String, password: String, withCallbackFun callback: (PFUser?, NSError?) -> Void)
+login(userName: String, password: String, withCallbackFun callback: (PFUser?, NSError?) -> Void)
 ```
 
 #####参数说明
@@ -33,13 +34,15 @@ firstLogin(userName: String, password: String, withCallbackFun callback: (PFUser
 * password: 明文密码
 * withCallbackFun: 登录后Parse有返回时的回调函数
 
-####3.后台登录
+####3.判断是否登录
 ```swift
-backgroundLogin(callbackFun callback: (PFUSer?, NSError?) -> Void)
+hasLogin() -> Bool
 ```
 
-#####参数说明
-* withCallbackFun: 登录后Parse有返回时的回调函数
+#####返回值说明
+* true:用户已登录，可以获取数据
+* false: 用户未登录，无法获取数据
+
 
 ####4.登出
 ```swift
